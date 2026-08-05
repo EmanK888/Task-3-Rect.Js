@@ -110,3 +110,4 @@ code {
   background: var(--code-bg);
 }
 @import "tailwindcss";
+/* @import 'project1\vite-project\src\App.css' */

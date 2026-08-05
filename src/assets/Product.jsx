@@ -1,20 +1,45 @@
-function Product({product,add,remove}){
-return<>
-<div className="mt-4 border-2 bg-red-200 w-64 p-4 rounded-lg ">
-<p >Price: {product.price}</p>
+import axios from 'axios'
+import { useState,useEffect } from 'react'
+import useProductStore from './store'
+import AddProductForm from './AddProduct'
+function Product(){
+  const { products, setProducts, removeProduct, updateProduct } = useProductStore()
+  const [product,setProduct]=useState([])
 
-<p  >Stock: {product.stock}</p>
+  useEffect(() => {
+    axios
+      .get('https://fakestoreapi.com/products')
+      .then((res) => setProducts(res.data))
+      .catch((error) => console.error(error))
+  }, [])
 
-<p >{product.icon}</p>
+    const Delete = (id) => {
+    axios
+      .delete(`https://fakestoreapi.com/products/${id}`)
+      .then(() => removeProduct(id))
+      .catch((error) => console.error(error))
+  }
+
+   const Edit = (product) => {
+    console.log('Editing:', product)
+  }
 
 
-<button className="px-2 text-white ml-2 bg-green-700" onClick={()=>add(product.id)}> Add To Cart</button>
- {product.selected && (
-        <button className="px-2  bg-red-600 text-white ml-2" onClick={() => remove(product.id)}>
-          Remove from cart
-        </button>
-      )}
-      </div>
+return(<>
+<AddProductForm />
+  {products.map((p)=>(<div className=' mx-auto border-2 border-b-blue-950 w-1/2 flex mt-2.5 items-center px-2 justify-center'>
+   <img src={p.image} className='w-1/3 flex mt-2.5 items-center px-2 justify-center'></img> 
+
+   <p>title : {p.title}</p>
+
+   price : {p.price}
+
+   <button className='bg-green-700 ml-3.5 text-amber-50 rounded-md ' onClick={()=>Edit(p)}>Edit</button>
+   <button className='bg-red-700 ml-3.5 text-amber-50 rounded-md'onClick={()=>Delete(p.id)}>Delete</button>
+  </div>))}
+
+
 </>
+)
 }
 export default Product;
